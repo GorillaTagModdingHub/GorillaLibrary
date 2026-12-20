@@ -17,7 +17,7 @@ using UnityEngine;
 
 namespace GorillaLibrary;
 
-[BepInPlugin("dev.gorillalibrary", "GorillaLibrary", "1.1.0")]
+[BepInPlugin("dev.gorillalibrary", "GorillaLibrary", "1.1.1")]
 [BepInDependency(Constants.UtillaGuid, BepInDependency.DependencyFlags.SoftDependency)]
 internal sealed class Plugin : BaseUnityPlugin
 {
@@ -63,10 +63,10 @@ internal sealed class Plugin : BaseUnityPlugin
 
     public void OnGameInitialized()
     {
-        NetworkSystem.Instance.OnMultiplayerStarted += Events.Room.OnRoomJoined;
-        NetworkSystem.Instance.OnReturnedToSinglePlayer += Events.Room.OnRoomLeft;
-        NetworkSystem.Instance.OnPlayerJoined += Events.Player.OnPlayerEnteredRoom;
-        NetworkSystem.Instance.OnPlayerLeft += Events.Player.OnPlayerLeftRoom;
+        NetworkSystem.Instance.OnMultiplayerStarted += () => Events.Room.OnRoomJoined.Invoke();
+        NetworkSystem.Instance.OnReturnedToSinglePlayer += () => Events.Room.OnRoomLeft.Invoke();
+        NetworkSystem.Instance.OnPlayerJoined += player => Events.Player.OnPlayerEnteredRoom.Invoke(player);
+        NetworkSystem.Instance.OnPlayerLeft += player => Events.Player.OnPlayerLeftRoom.Invoke(player);
 
         ZoneManagement.OnZoneChange += zoneData =>
         {

@@ -231,7 +231,7 @@ internal class ConductBoardManager : MonoBehaviour
             return;
         }
 
-        string version = (string)JsonConvert.DeserializeObject<Dictionary<string, object>>(webRequest.downloadHandler.text)["tag_name"];
+        string version = ((string)JsonConvert.DeserializeObject<Dictionary<string, object>>(webRequest.downloadHandler.text)["tag_name"]).TrimStart('v').TrimStart('V');
         Plugin.Logger.LogMessage($"GorillaLibrary is on Version {version}");
 
         BepInPlugin info = Plugin.Instance.Info.Metadata;
@@ -240,7 +240,7 @@ internal class ConductBoardManager : MonoBehaviour
         {
             footerText.color = Color.red;
             footerText.fontSize *= 0.85f;
-            footerText.text += $"{info.Name} {info.Version} - Out Of Date".ToUpper();
+            footerText.text += $"{info.Name} {info.Version} - Update Required".ToUpper();
 
             if (Chainloader.PluginInfos.TryGetValue(Constants.UtillaGuid, out BepInEx.PluginInfo utillaPlugin))
                 footerText.text += $" (UT {utillaPlugin.Metadata.Version})";
