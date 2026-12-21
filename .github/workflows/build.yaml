@@ -18,7 +18,7 @@ jobs:
         uses: NuGet/setup-nuget@v1
 
       - name: Setup Gorilla Tag
-        uses: sirkingbinx/setup-gorilla-tag@1.0.0
+        uses: sirkingbinx/setup-gorilla-tag@1.1.0
 
       - name: Build Solution
         run: dotnet build -c Debug -o ./build -p:CI=TRUE
