@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Project>
 	<PropertyGroup>
-		<GamePath>C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</GamePath>
-		<GameAssemblyPath>$(GamePath)\Gorilla Tag_Data\Managed</GameAssemblyPath>
-		<BepInExAssemblyPath>$(GamePath)\BepInEx\core</BepInExAssemblyPath>
-		<PluginsPath>$(GamePath)\BepInEx\plugins</PluginsPath>
+        <!--
+        Do not change this to your game path directly. Hard-coding environment-specific build configuration like this
+        and then having people commit over each-other is, always has been, and always will be stupid and waste everyone's time
+        -->
+		<GamePath>$(GT_GAME_PATH)</GamePath>
+		<GameAssemblyPath>$(GamePath)/Gorilla Tag_Data/Managed</GameAssemblyPath>
+		<BepInExAssemblyPath>$(GamePath)/BepInEx/core</BepInExAssemblyPath>
+		<PluginsPath>$(GamePath)/BepInEx/plugins</PluginsPath>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(CI)'=='TRUE'">
-		<GameAssemblyPath>..\..\Libs</GameAssemblyPath>
-		<BepInExAssemblyPath>..\..\Libs</BepInExAssemblyPath>
+		<GameAssemblyPath>../../Libs</GameAssemblyPath>
+		<BepInExAssemblyPath>../../Libs</BepInExAssemblyPath>
 	</PropertyGroup>
 </Project>

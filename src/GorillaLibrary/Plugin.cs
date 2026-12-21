@@ -27,6 +27,8 @@ internal sealed class Plugin : BaseUnityPlugin
 
     private GameObject sharedObject;
 
+    internal ConfigEntry<bool> disableConductAdditions;
+
     public void Awake()
     {
         Instance = this;
@@ -36,9 +38,11 @@ internal sealed class Plugin : BaseUnityPlugin
 
         MothershipClientApiUnity.OnMessageNotificationSocket += (notif, _) => Events.Server.OnMothershipMessageRecieved.Invoke(notif.Title, notif.Body);
 
+        disableConductAdditions = Config.Bind("General", "DisableConductAdditions", false, "Turns off the buttons/page system and custom text on the Code of Conduct board.");
+        
         Harmony harmony = Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly());
         GameModeManager.DeactivateUtillaSelector(harmony);
-        ConductBoardManager.DisableUtillaVersionText(harmony);
+        if (!disableConductAdditions.Value) ConductBoardManager.DisableUtillaVersionText(harmony);
 
         if (AccessTools.Method(typeof(GorillaTagger), "OnGameOverlayActivated") is MethodInfo method)
         {
@@ -106,7 +110,8 @@ internal sealed class Plugin : BaseUnityPlugin
             Logger.LogError(ex);
         }
 
-        sharedObject = new GameObject($"{Info.Metadata.Name} {Info.Metadata.Version}", typeof(NetworkController), typeof(GameModeManager), typeof(ConductBoardManager));
+        sharedObject = new GameObject($"{Info.Metadata.Name} {Info.Metadata.Version}", typeof(NetworkController), typeof(GameModeManager));
+        if (!disableConductAdditions.Value) sharedObject.AddComponent<ConductBoardManager>();
         DontDestroyOnLoad(sharedObject);
 
         Events.Core.OnGameInitialized?.Invoke();
